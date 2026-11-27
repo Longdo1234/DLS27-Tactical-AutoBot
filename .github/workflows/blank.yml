@@ -3,9 +3,7 @@ name: Build Android APK
 on:
   push:
     branches: [ main, master ]
-  pull_request:
-    branches: [ main, master ]
-  workflow_dispatch: # Cho phép bấm nút chạy build thủ công trên tab Actions
+  workflow_dispatch:
 
 jobs:
   build:
@@ -13,38 +11,28 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      # 1. Tải mã nguồn từ repository về máy ảo GitHub
       - name: Checkout code
         uses: actions/checkout@v4
 
-      # 2. Cài đặt JDK 17 (khớp với sourceCompatibility = JavaVersion.VERSION_17)
       - name: Set up JDK 17
         uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
           java-version: '17'
 
-      # 3. Cài đặt Android SDK (API 34 & Build-Tools)
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
-
-      # 4. Sắp xếp các file code phẳng vào đúng cấu trúc thư mục Android/Gradle
       - name: Organize flat files into Gradle structure
         run: |
           chmod +x organize.sh
           bash organize.sh
 
-      # 5. Cài đặt Gradle 8.7 và tự động lưu cache thư viện để các lần build sau nhanh hơn
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.7'
 
-      # 6. Tiến hành biên dịch ra file APK Debug
       - name: Build Debug APK
         run: gradle assembleDebug --no-daemon --stacktrace
 
-      # 7. Đóng gói và tải file APK lên mục Artifacts để bạn tải về máy
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
