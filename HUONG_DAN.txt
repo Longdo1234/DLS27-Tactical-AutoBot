@@ -1,0 +1,34 @@
+DLS BOT (BẢN MỚI) - HƯỚNG DẪN NHANH
+
+A. ĐƯA LÊN GITHUB VÀ BUILD APK (tất cả file để phẳng, không có thư mục)
+1. Giải nén file zip, rồi tải LÊN repo GitHub tất cả file trừ build.yml
+   (Add file > Upload files, kéo thả các file lẻ, không kéo thư mục).
+2. Tạo workflow: Add file > Create new file, ở ô tên gõ đúng:
+      .github/workflows/build.yml
+   (gõ dấu / sẽ tự tạo thư mục), dán nội dung file build.yml vào, bấm Commit.
+3. Vào tab Actions, đợi build xong (khoảng 3-6 phút), mở lần chạy mới nhất,
+   tải mục "dls-bot-apk" ở cuối trang, giải nén ra file .apk.
+   Nếu build lỗi: copy dòng đỏ báo lỗi gửi lại cho Claude để sửa.
+
+B. CÀI VÀ DÙNG
+1. Cài APK. Mở app DLS Bot.
+2. Bước 1 trong app (Bật Trợ năng): Android 13+ có thể báo "Cài đặt bị hạn chế".
+   Khi đó vào Cài đặt > Ứng dụng > DLS Bot > dấu ba chấm > "Cho phép cài đặt bị hạn chế",
+   rồi quay lại bật Trợ năng.
+3. Bước 2: cấp quyền ghi màn hình. Bước 3: hiện bảng điều khiển nổi.
+4. Vào game (xoay ngang), bấm ⚙ Setup trên bảng nổi:
+   kéo JOY vào tâm joystick (chấm R chỉnh bán kính), A/B/C vào đúng nút,
+   2 chấm MAP ôm khung minimap. Bấm LƯU.
+5. Bấm ▶ Chạy. Dòng chữ vàng cho biết bot đang thấy gì (đỏ/khác bao nhiêu, bóng ở đâu).
+   Nút "Hướng" để ép tấn công sang trái/phải nếu tự nhận sai.
+
+C. CHỈNH BÀI TẤN CÔNG
+- File Plays.kt: mỗi bài là một khối Play(...). Muốn thêm bài mới thì copy một khối rồi sửa.
+- Roles (đầu file Plays.kt) là vai trò nút A/B/C. Mình đoán PASS=A, LONG=B, SHOOT=C, PRESS=B.
+  Nếu game của bạn khác thì đổi 4 dòng đó.
+- Vision.kt: ngưỡng màu đọc minimap (đỏ = đội mình, màu khác = đối thủ, trắng nhỏ = bóng).
+
+D. GEMINI (KHÔNG BẮT BUỘC)
+- Dán API key lấy từ Google AI Studio vào app rồi Lưu. Cứ khoảng 6 giây bot hỏi Gemini một lần
+  để gợi ý bài tấn công; mất mạng/hết hạn mức thì bot tự chọn offline.
+- Tên model mặc định là gemini-3.1-flash-lite. Nếu báo lỗi model thì đổi tên khác trong app.
